@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mis XV - Hanya 💌</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#F5EFE6;font-family:'Cormorant Garamond',serif;text-align:center;color:#4a3f2a}
+.script{font-family:'Great Vibes',cursive;font-size:70px;color:#B8964A}
+/* SOBRE */
+#sobre{position:fixed;inset:0;background:#EADFC8;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:0.8s}
+.envelope{width:320px;height:210px;background:#F9F3E8;border:2px solid #C9A84C;position:relative;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.2);border-radius:8px;overflow:hidden}
+.flap{position:absolute;top:0;left:0;width:100%;height:110px;background:#D4AF37;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:1s;z-index:2}
+.envelope.open .flap{transform:rotateX(180deg)}
+.carta{position:absolute;top:20px;left:15px;right:15px;background:white;padding:15px;border-radius:10px;transition:1s;z-index:1}
+.envelope.open .carta{transform:translateY(-80px)}
+.sello{width:70px;height:70px;background:#B8964A;color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;margin:20px auto 0;position:relative;z-index:3}
+.card{background:white;margin:20px;border:1px solid #D4AF37;border-radius:20px;padding:25px}
+.count{display:flex;justify-content:center;gap:10px}
+.count div{background:#F5EFE6;border:1px solid #D4AF37;border-radius:15px;padding:12px;width:70px}
+.count b{font-size:26px;display:block;color:#B8964A}
+.btn{display:inline-block;background:#B8964A;color:white;padding:14px 25px;border-radius:30px;text-decoration:none;margin:10px;font-weight:bold}
+.btn2{background:white;color:#B8964A;border:1px solid #B8964A}
+</style>
+</head>
+<body>
+
+<!-- PANTALLA DEL SOBRE -->
+<div id="sobre" onclick="abrirSobre()">
+  <p style="letter-spacing:4px">TIENES UNA INVITACIÓN</p>
+  <h2 class="script" style="font-size:60px;margin:10px">Hanya</h2>
+  <div class="envelope" id="env">
+    <div class="flap"></div>
+    <div class="carta"><b>✨ Mis XV Años ✨</b><br>2 de Enero del 2027</div>
+    <div class="sello">💌</div>
+  </div>
+  <p style="margin-top:20px;background:#B8964A;color:white;padding:12px 25px;border-radius:30px">👆 TOCA EL SOBRE PARA ABRIR</p>
+</div>
+
+<audio id="piano" loop><source src="https://cdn.pixabay.com/download/audio/2022/10/25/audio_1c1b1e5a0d.mp3" type="audio/mpeg"></audio>
+
+<!-- INVITACIÓN -->
+<div style="padding:30px 10px">
+  <h3 style="letter-spacing:5px">MIS XV AÑOS</h3>
+  <div class="script">Hanya</div>
+  <p style="font-size:20px">2 de Enero del 2027</p>
+  <p style="font-style:italic;margin-top:10px">Con la bendición de Dios y de mis padres,<br>te invito a celebrar conmigo este día tan especial.</p>
+</div>
+
+<div class="card">
+  <h2 style="color:#B8964A">✨ Cuenta Regresiva ✨</h2>
+  <div class="count"><div><b id="d">00</b>Días</div><div><b id="h">00</b>Horas</div><div><b id="m">00</b>Min</div><div><b id="s">00</b>Seg</div></div>
+</div>
+
+<div class="card">
+  <h2 style="color:#B8964A">⛪ Misa - 2:45 PM</h2>
+  <p>Parroquia San Marcos Evangelista, Jilotzingo</p>
+  <a class="btn btn2" href="https://www.google.com/maps/search/?api=1&query=Parroquia+San+Marcos+Evangelista+Jilotzingo" target="_blank">📍 Cómo Llegar</a>
+</div>
+
+<div class="card">
+  <h2 style="color:#B8964A">🥂 Recepción - 4:30 PM</h2>
+  <p>Salón "El Paraíso", Jilotzingo</p>
+  <a class="btn btn2" href="https://www.google.com/maps/search/?api=1&query=Salon+El+Paraiso+Jilotzingo" target="_blank">📍 Cómo Llegar</a>
+</div>
+
+<div class="card" style="background:#F5EFE6">
+  <p>✨ Te esperamos con mucho cariño ✨</p>
+  <p class="script" style="font-size:45px">Hanya</p>
+</div>
+
+<script>
+function abrirSobre(){
+  document.getElementById('env').classList.add('open');
+  document.getElementById('piano').play();
+  setTimeout(()=>{document.getElementById('sobre').style.opacity='0'; setTimeout(()=>{document.getElementById('sobre').style.display='none'},800)},900);
+}
+var fecha = new Date("Jan 2, 2027 14:45:00").getTime();
+setInterval(function(){
+  var ahora = new Date().getTime(); var dif = fecha - ahora;
+  document.getElementById("d").innerHTML = Math.floor(dif/(1000*60*60*24));
+  document.getElementById("h").innerHTML = Math.floor((dif%(1000*60*60*24))/(1000*60*60));
+  document.getElementById("m").innerHTML = Math.floor((dif%(1000*60*60))/(1000*60));
+  document.getElementById("s").innerHTML = Math.floor((dif%(1000*60))/1000);
+},1000);
+</script>
+</body>
+</html>
